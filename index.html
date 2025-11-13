@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Surat Ulang Tahun - Mozaik Artistik</title>
+<style>
+:root{
+  --accent:#d6336c;
+  --bg:#fff7f8;
+  --muted:#6b6b6b;
+  --shadow:0 8px 30px rgba(0,0,0,0.08);
+  --card:#fff;
+  font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:linear-gradient(160deg,#fff0f2 0%, #fff7f8 50%);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Intro (sampul) */
+.intro-page{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:linear-gradient(135deg,#ffeef4,#fff7fa);
+  z-index:999;transition:opacity .9s ease,visibility .9s;
+  text-align:center;padding:24px;
+}
+.intro-page.hidden{opacity:0;visibility:hidden}
+.intro-page h2{font-size:34px;color:#b0205a;margin-bottom:10px;letter-spacing:.2px}
+.intro-page p{color:var(--muted);margin-bottom:18px;font-size:16px}
+.btn{
+  padding:12px 22px;border-radius:12px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 30px rgba(214,51,108,0.18)
+}
+
+/* logo */
+.wrap{width:100%;max-width:1060px;display:none}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:72px;height:72px;border-radius:50%;overflow:hidden;box-shadow:var(--shadow);border:2px solid var(--accent)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.title h1{margin:0;font-size:20px}
+.title p{margin:0;color:var(--muted);font-size:13px}
+nav a{margin-left:12px;padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--accent);font-weight:600}
+nav a.active{background:var(--accent);color:white;box-shadow:var(--shadow)}
+
+/* container utama */
+main{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center}
+.panel{padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff)}
+.cover{border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(214,51,108,0.12);position:relative}
+.cover img{width:100%;height:100%;display:block;object-fit:cover}
+
+/* sections */
+.section{display:none;padding-top:16px}
+.section.active{display:block}
+
+/* memories: thumbnails */
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.memory img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer;transition:transform .25s ease}
+.memory img:hover{transform:scale(1.04)}
+
+/* gallery thumbnails */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery img{width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .18s}
+.gallery img:hover{transform:scale(1.03)}
+
+/* mozaik kolase artistik (Pesanku) */
+.mosaic-wrap{margin-top:8px}
+.mosaic{
+  display:grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-auto-rows: 90px;
+  gap:8px;
+  align-items:stretch;
+  justify-items:stretch;
+}
+/* assign mosaic areas with varying spans for artistic layout */
+.mosaic .m1{grid-column:1 / span 3; grid-row:1 / span 2; border-radius:12px; overflow:hidden}
+.mosaic .m2{grid-column:4 / span 2; grid-row:1 / span 1; border-radius:12px; overflow:hidden}
+.mosaic .m3{grid-column:6 / span 3; grid-row:1 / span 2; border-radius:12px; overflow:hidden}
+.mosaic .m4{grid-column:1 / span 2; grid-row:3 / span 1; border-radius:12px; overflow:hidden}
+.mosaic .m5{grid-column:3 / span 3; grid-row:3 / span 2; border-radius:12px; overflow:hidden}
+.mosaic .m6{grid-column:6 / span 2; grid-row:3 / span 1; border-radius:12px; overflow:hidden}
+.mosaic .m7{grid-column:8 / span 1; grid-row:3 / span 2; border-radius:12px; overflow:hidden}
+/* images inside mosaic */
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.mosaic img:hover{transform:scale(1.03)}
+
+/* caption under mosaic */
+.mosaic-caption{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fffafc);box-shadow:var(--shadow);font-size:16px;color:var(--muted);text-align:center}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:999}
+.lightbox img{max-width:92%;max-height:84%;border-radius:12px;box-shadow:0 20px 70px rgba(0,0,0,0.6)}
+
+/* responsive */
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .memories{grid-template-columns:repeat(2,1fr)}
+  .mosaic{grid-template-columns:repeat(6,1fr); grid-auto-rows:80px}
+  .mosaic .m1{grid-column:1 / span 3}
+  .mosaic .m3{grid-column:4 / span 3}
+}
+@media(max-width:640px){
+  body{padding:14px}
+  .mosaic{grid-template-columns:repeat(4,1fr); grid-auto-rows:70px}
+  .mosaic .m1{grid-column:1 / span 4; grid-row:1 / span 1}
+  .mosaic .m2,.mosaic .m3{grid-column:1 / span 2}
+  .wrap{padding-bottom:60px}
+}
+
+.wish-divider {
+  margin: 20px auto;
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #d6336c, transparent);
+  border-radius: 2px;
+}
+
+</style>
+</head>
+<body>
+
+ <section id="intro" class="intro-page">
+  <h2>Dear Sistahh 💕</h2>
+  <p>Ada Surat Nichhh...</p>
+  <button id="open-letter" class="btn">Open Here</button>
+</section>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo"><img src="images/foto.jpg" alt="foto" onerror="this.style.opacity=.6" /></div>
+      <div class="title"><h1>Dear Sista 💕</h1><p>Happy Birthday — May your day be wonderful</p></div>
+    </div>
+    <nav>
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#memories" class="nav-link">Memories</a>
+      <a href="#message" class="nav-link">Pesan</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="panel">
+          <h2>Happy Birthday, Sistahh 💕</h2>
+          <p style="color:var(--muted);margin-top:6px">Halaman kecil ini disusun untuk menyambut hari kelahiranmu</p>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" id="play-audio">Putar Lagu</button>
+            <button class="btn" id="open-wish">Buka Harapan</button>
+          </div>
+        </div>
+        <div class="cover"><img id="cover-img" src="images/cover.png" alt="cover" /></div>
+      </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section id="memories" class="section">
+      <h3>Aib Aib </h3>
+      <div class="memories" style="margin-top:12px">
+        <div class="memory"><img src="images/memory1.jpg" alt="m1"></div>
+        <div class="memory"><img src="images/memory2.jpg" alt="m2"></div>
+        <div class="memory"><img src="images/memory3.jpg" alt="m3"></div>
+        <div class="memory"><img src="images/memory4.png" alt="m4"></div>
+        <div class="memory"><img src="images/memory5.png" alt="m5"></div>
+        <div class="memory"><img src="images/memory6.png" alt="m6"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <h3>Gallery Foto</h3>
+      <div class="gallery" id="gallery-grid" style="margin-top: 12px;">
+        <img src="images/gallery1.png" alt="g1" />
+        <img src="images/gallery2.png" alt="g2" />
+        <img src="images/gallery3.png" alt="g3" />
+        <img src="images/gallery4.png" alt="g4" />
+      </div>
+    </section>
+
+    <!-- WISH -->
+<section id="wish" class="section">
+  <h3>Best Wishes To You</h3>
+  <div class="panel" style="margin-top:12px; text-align:center;">
+    <!-- Harapan utama -->
+    <p id="wish-text" style="font-weight:700;color:#8a2244;">
+      Happy birthday, Sista, May this new age bring you endless happiness,
+      growth, and beautiful memories. May every dream you hold close to your heart
+      slowly find its way into reality, and may your days be filled with laughter
+      and love from the people who truly care about you.
+    </p>
+
+    <!-- Garis pemisah -->
+    <div class="wish-divider"></div>
+
+    <!-- Harapan tambahan -->
+    <p id="wish-extra" style="font-weight:700;color:#8a2244;">
+      happy birthday sista ratu ayu perempatan kediri!!!🥵🔥🤯, doa dari cg semoga ci lebih sukses kedepane, sehat selalu, murah rezekinya lancar terus, apa yg ci mau semoga cepat terkabulkan dan ci harus bahagia selalu intine..🥳🎂🎁(tetep metimpl jk cg dan madesu dan timpl” ci ane len, nah ktobe monto gen be bingung ape kden bin😭)
+🌸
+        <div class="wish-divider"></div>
+
+    <p id="wish-extra" style="font-weight: 700;color: #8a2244;">
+      Happy birthday my best friend forever💗🥰,wish u all the best,dimurahkan rezeki nya,dilancarkan kuliahnya sampe di tahap nyusun,up,sidang,wisuda dapet kerja lanjut S2,semoga apa yg kamu impikan terwujud  ,semoga kita terus sahabat,harusss😡,saling support satu sama lain,harus semangat ngejalianin hari”nya ya inget selalu berdoa,jaga kesehatan,jangan sampe telat maem,kegiatanmu terlalu banyak,apalagi sekarang isi magang,pokoknya aku bangga bisa sahabatan sama kamu sist dan gak nyangka aja bisa sahabatan sampe sejauh ini,dan lagi satu semoga cowok yg sekarang lagi ngejalin hubungan sma kamu bener”ya sist🥺,aku seneng dengernya kamu udh dapet cowok yg support system di berbagai hal,satu pesen ku jaga baik”hubungan nya ya sist dan jangan ngelakuin hal yg aneh”.semoga di hari spesial mu ini jadi jalan baru  buat kamu dapet hal”yg bahagia,jadiin bulan yg lalu itu pelajaran beb,pokoknya selamat ulang tahun beb panjang umur sehat selalu,I love youuu so muchhhh💗🤍👩‍❤️‍👩💋💗
+    </p>
+  </div>
+</section>
+
+
+    <!-- MESSAGE (Pesanku) - MOZaik kolase + 1 caption -->
+    <section id="message" class="section">
+      <h3>Always Happy For All The Memories</h3>
+      <p style="color:var(--muted);margin-top:8px">All these photo fragments are traces that shape you and the universe.</p>
+
+      <div class="mosaic-wrap">
+        <div class="mosaic" aria-hidden="false" style="margin-top:12px">
+          <div class="m2"><img src="images/gallery1.png" alt="g1"></div>
+          <div class="m3"><img src="images/gallery3.png" alt="g3"></div>
+          <div class="m5"><img src="images/gallery10.jpg" alt="g2"></div>
+          <div class="m7"><img src="images/gallery4.png" alt="g4"></div>
+          <div class="m8"><img src="images/gallery6.png" alt="g5"></div>
+          <div class="m9"><img src="images/gallery7.png" alt="g6"></div>
+          <div class="m10"><img src="images/gallery8.jpg" alt="g7"></div>
+          <div class="m11"><img src="images/gallery5.png" alt="g8"></div>
+          <div class="m12"><img src="images/gallery9.jpg" alt="g9"></div>
+          <div class="m13"><img src="images/gallery2.png" alt="g10"></div>
+          <div class="m1"><img src="images/memory1.1.png" alt="m1"></div>
+          <div class="m4"><img src="images/memory1.2.jpg" alt="m2"></div>
+          <div class="m6"><img src="images/memory1.3.png" alt="m3"></div>
+        </div>
+
+        <div class="mosaic-caption">
+          Selamat datang di usia yang menginjak dewasa, tapi jiwa masih anak-anak💖 
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:16px;color:var(--muted);font-size:13px;text-align:center">created by ikii and his own efforts 🙏</footer>
+  </main>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="hideLightbox()">
+  <img id="lightbox-img" src="" alt="zoomed" />
+</div>
+
+<!-- Audio -->
+<audio id="song" src="play-audio.mp3" preload="auto"></audio>
+
+<!-- Perubahan di bagian <script> paling bawah -->
+<script>
+// --- Intro open ---
+const intro = document.getElementById('intro');
+const wrap = document.querySelector('.wrap');
+document.getElementById('open-letter').addEventListener('click', () => {
+  intro.classList.add('hidden');
+  setTimeout(() => {
+    wrap.style.display = 'block';
+    triggerHearts();
+    const a = document.getElementById('song');
+    if(a) { a.currentTime = 0; a.play().catch(()=>{}); }
+  }, 700);
+});
+
+function triggerHearts(){
+  for(let i=0;i<18;i++){
+    const h = document.createElement('div');
+    h.textContent = '❤';
+    h.style.position = 'fixed';
+    h.style.left = Math.random() * window.innerWidth + 'px';
+    h.style.bottom = '-10px';
+    h.style.fontSize = (12 + Math.random()*18) + 'px';
+    h.style.opacity = .9;
+    h.style.pointerEvents = 'none';
+    h.style.transition = 'transform 3s linear, opacity 2.5s';
+    document.body.appendChild(h);
+    setTimeout(()=> { 
+      h.style.transform = 'translateY(-700px) rotate(' + (Math.random()*720) + 'deg)';
+      h.style.opacity = '0'; 
+    }, 50);
+    setTimeout(()=> h.remove(), 3600);
+  }
+}
+
+// --- Navigation ---
+const links = document.querySelectorAll('.nav-link');
+function setActive(hash){
+  const h = hash || '#home';
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(h);
+  if(target) target.classList.add('active');
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === h));
+}
+window.addEventListener('hashchange', () => setActive(location.hash));
+links.forEach(a => a.addEventListener('click', (e) => setActive(a.getAttribute('href'))));
+setActive(location.hash || '#home');
+
+// --- Lightbox (show/hide) ---
+const lightbox = document.getElementById('lightbox');
+const lightImg = document.getElementById('lightbox-img');
+function showLightbox(src){
+  lightImg.src = src;
+  lightbox.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function hideLightbox(){
+  lightbox.style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.getElementById('gallery-grid').addEventListener('click', e => {
+  if(e.target && e.target.tagName === 'IMG') showLightbox(e.target.src);
+});
+document.querySelector('.memories').addEventListener('click', e => {
+  if(e.target && e.target.tagName === 'IMG') showLightbox(e.target.src);
+});
+document.querySelectorAll('.mosaic img').forEach(img => {
+  img.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showLightbox(e.currentTarget.src);
+  });
+});
+lightbox.addEventListener('click', hideLightbox);
+
+// --- small heart pop at cover -->
+document.getElementById('cover-img').addEventListener('dblclick', (e) => {
+  const x = e.clientX, y = e.clientY;
+  const el = document.createElement('div');
+  el.textContent = '❤';
+  el.style.position = 'fixed';
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.fontSize = '24px';
+  el.style.pointerEvents = 'none';
+  document.body.appendChild(el);
+  el.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-80px) scale(1.4)',opacity:0}],{duration:900,easing:'ease'});
+  setTimeout(()=>el.remove(),900);
+});
+
+// --- audio toggle ---
+const audio = document.getElementById('song');
+document.getElementById('play-audio').addEventListener('click', ()=> {
+  if(!audio) return;
+  if(audio.paused) audio.play().catch(()=>{});
+  else audio.pause();
+});
+
+// --- typewriter effect untuk SEMUA teks di bagian WISH ---
+function typeText(element, delay = 30) {
+  const fullText = element.textContent.trim();
+  element.textContent = '';
+  let i = 0;
+  function typing() {
+    if (i < fullText.length) {
+      element.textContent += fullText.charAt(i);
+      i++;
+      setTimeout(typing, delay);
+    }
+  }
+  typing();
+}
+
+document.getElementById('open-wish').addEventListener('click', () => {
+  location.hash = '#wish';
+  setTimeout(() => {
+    const wishParagraphs = document.querySelectorAll('#wish p');
+    wishParagraphs.forEach(p => typeText(p)); // semua langsung berjalan
+  }, 300);
+});
+
+
+// --- tampilkan intro lebih dulu ---
+window.onload = () => {
+  location.hash = '';
+  intro.classList.remove('hidden');
+  intro.style.display = 'flex';
+  wrap.style.display = 'none';
+};
+
+
+
+window.onload = () => {
+  // Selalu mulai dari intro
+  location.hash = '';
+  intro.classList.remove('hidden');
+  intro.style.display = 'flex';
+  wrap.style.display = 'none';
+};
+
+// --- hapus fitur skip otomatis yang lama --- ⬅️ (hapus bagian ini di versi kamu)
+// if(location.hash && location.hash !== '#') {
+//   setTimeout(()=>{ wrap.style.display = 'block'; intro.classList.add('hidden'); }, 200);
+// }
+</script>
